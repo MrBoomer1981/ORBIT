@@ -1,0 +1,41 @@
+{
+  "name": "project-orbit",
+  "productName": "ORBIT",
+  "version": "0.11.0",
+  "description": "ORBIT bilingual 3D atlas from Earth to the Milky Way",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "start": "npm run build && node tools/electron.cjs .",
+    "desktop": "node tools/electron.cjs .",
+    "test": "vitest run",
+    "probe": "node tools/electron.cjs tools/probe.cjs",
+    "check:neighborhood": "npm run build && node tools/electron.cjs . --orbit-test --neighborhood",
+    "check:navigation": "npm run build && node tools/electron.cjs . --orbit-test --navigation",
+    "check:app": "npm run build && node tools/electron.cjs . --orbit-test",
+    "package:mac": "npm run build && node tools/package.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "astronomy-engine": "^2.1.19",
+    "lucide": "^1.94.0",
+    "satellite.js": "^7.2.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.187.0",
+    "cesium": "^1.148.1",
+    "electron": "^45.8.2",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

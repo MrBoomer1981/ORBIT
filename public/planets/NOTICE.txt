@@ -1,0 +1,112 @@
+ORBIT • Planets and Galilean moons
+Assets retrieved December 19, 2026
+
+The app calculates celestial positions and rotations independently of
+the maps. The maps are static. The files in thumb/ are reduced copies
+of the corresponding maps, converted to 144 × 72 JPEG files.
+
+USGS Astrogeology Science Center mosaics
+---------------------------------------
+The USGS server supplied six NASA mosaics as 4096 × 2048 JPEGs. ORBIT
+keeps those files as retrieved. They use a simple cylindrical projection.
+In the server images, north is up, the prime meridian is centered, and
+east increases to the right. Pele on Io is at about 255° west, and Olympus
+Mons on Mars is at about 226° east.
+https://planetarynames.wr.usgs.gov/Feature/4638
+https://planetarynames.wr.usgs.gov/Feature/4453
+
+The WMS server uses EPSG:4326 to accept angular queries in degrees.
+The projection is specific to the target body. Black gaps at the poles
+of some mosaics indicate missing coverage. Lighting in archival images
+may affect how the terrain appears.
+
+To repeat a request, substitute the MAP path and LAYER name listed below.
+https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/MAP&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=LAYER&STYLES=&SRS=EPSG:4326&BBOX=-180,-90,180,90&WIDTH=4096&HEIGHT=2048&FORMAT=image/jpeg
+
+mercury.jpg • Mercury • MESSENGER MDIS Global Basemap BDR v1, May 6, 2016.
+MAP mercury/mercury_simp_cyl.map • LAYER MESSENGER
+Monochrome mosaic of NAC/WAC images. Applied Coherent Technology Corporation,
+MESSENGER Team, NASA, Arizona State University, Johns Hopkins Applied Physics
+Laboratory, Carnegie Science. The catalog requests attribution.
+https://astrogeology.usgs.gov/search/map/mercury_messenger_mdis_global_basemap_bdr_166m
+
+mars.jpg • Mars • Viking MDIM 2.1, February 2, 2009.
+MAP mars/mars_simp_cyl.map • LAYER MDIM21_color
+USGS Astrogeology Science Center mosaic. NASA Ames reconstructed color from
+an earlier Viking mosaic. U.S. public domain.
+https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m
+
+io.jpg • Io • Io Merged Color Global Mosaic.
+MAP jupiter/io_simp_cyl.map • LAYER SSI_VGR_color
+USGS Astrogeology Science Center, NASA Planetary Data System, Galileo SSI,
+and Voyager. Synthesized color emphasizes surface composition.
+U.S. public domain.
+https://astrogeology.usgs.gov/search/map/io_galileo_ssi_global_color_merge_mosaic_1km
+https://pubs.usgs.gov/sim/3168/sim3168_pamphlet.pdf
+
+europa.jpg • Europa • Europa Voyager – Galileo SSI Global Mosaic, January 1, 2010.
+MAP jupiter/europa_simp_cyl.map • LAYER GALILEO_VOYAGER
+Monochrome mosaic by Tammy Becker, B. Archinal, T. Colvin, M. Davies,
+A. Gitlin, R. Kirk, L. Weller, and the USGS Astrogeology Science Center.
+The USGS catalog entry lists no access or use restrictions.
+https://astrogeology.usgs.gov/search/map/europa_voyager_galileo_ssi_global_mosaic_500m
+
+ganymede.jpg • Ganymede • Ganymede Voyager – Galileo SSI Global Mosaic.
+MAP jupiter/ganymede_simp_cyl.map • LAYER GALILEO_VOYAGER
+Monochrome mosaic from the USGS Astrogeology Science Center using
+NASA Galileo SSI and Voyager 1 and 2 data. U.S. public domain.
+https://astrogeology.usgs.gov/search/map/ganymede_voyager_galileo_ssi_global_mosaic_1km
+
+callisto.jpg • Callisto • Callisto Galileo/Voyager Global Mosaic.
+MAP jupiter/callisto_simp_cyl.map • LAYER GALILEO_VOYAGER
+Monochrome mosaic from the USGS Astrogeology Science Center using
+NASA Galileo SSI and Voyager 1 and 2 data. U.S. public domain.
+https://astrogeology.usgs.gov/search/map/callisto_galileo_voyager_global_mosaic_1km
+
+Terms and attribution
+https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits
+https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+Solar System Scope reconstructions
+----------------------------------
+Solar System Scope / INOVE • Creative Commons Attribution 4.0 International
+https://www.solarsystemscope.com/textures/
+https://creativecommons.org/licenses/by/4.0/
+
+Five equirectangular atmosphere maps and one ring profile use NASA
+materials with artistic adjustments. The authors enhanced color differences
+and filled in some missing details. Absolute cloud longitudes at the
+simulation time are unknown. Capture dates for individual features are
+unspecified. The Neptune texture enhances the blue channel. The University
+of Oxford discusses the colors of Uranus and Neptune.
+https://www.ox.ac.uk/news/2024-01-05-new-images-reveal-what-neptune-and-uranus-really-look-0
+
+The source map files were renamed. In the app, lighting and tone mapping
+affect their appearance. The dimensions below describe the actual files
+and may differ from the resolution in the URL.
+
+venus.jpg • Venus clouds, 4096 × 2048.
+https://www.solarsystemscope.com/textures/download/4k_venus_atmosphere.jpg
+
+jupiter.jpg • Jupiter, 4096 × 2048.
+https://www.solarsystemscope.com/textures/download/8k_jupiter.jpg
+
+saturn.jpg • Saturn, 4096 × 2048.
+https://www.solarsystemscope.com/textures/download/8k_saturn.jpg
+
+uranus.jpg • Uranus, 2048 × 1024.
+https://www.solarsystemscope.com/textures/download/2k_uranus.jpg
+
+neptune.jpg • Neptune, 2048 × 1024. The app applies an approximate
+correction that reduces blue saturation.
+https://www.solarsystemscope.com/textures/download/2k_neptune.jpg
+
+rings.png • Radial profile of Saturn's rings with transparency (RGBA).
+Resized from 8192 × 500 to 4096 × 250 for ORBIT. Radius increases from
+left to right. Color and transparency are illustrative. Radial alignment
+uses the approximate positions of the Cassini Division and the outer
+edge of the A ring.
+https://www.solarsystemscope.com/textures/download/8k_saturn_ring_alpha.png
+https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html
+
+The authors and sources are listed for attribution only.

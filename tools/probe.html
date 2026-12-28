@@ -1,0 +1,85 @@
+<!doctype html>
+<link rel="stylesheet" href="../node_modules/cesium/Build/Cesium/Widgets/widgets.css" /><style>
+  body,
+  #scene {
+    margin: 0;
+    width: 960px;
+    height: 540px;
+    overflow: hidden;
+  }
+</style>
+<div id="scene"></div>
+<script src="../.qa/probe.js"></script>
+<script type="module">
+  const engine = new URLSearchParams(location.search).get('engine')
+  const host = document.querySelector('#scene')
+  const start = performance.now()
+  try {
+    let draw, canvas
+    if (engine === 'Cesium') {
+      window.CESIUM_BASE_URL = '../node_modules/cesium/Build/Cesium/'
+      const C = await import('../node_modules/cesium/Build/Cesium/index.js')
+      const widget = new C.CesiumWidget(host, {
+        baseLayer: false,
+        skyBox: false,
+        skyAtmosphere: false,
+        useDefaultRenderLoop: false,
+        useBrowserRecommendedResolution: false,
+      })
+      widget.resolutionScale = 2 / devicePixelRatio
+      widget.resize()
+      canvas = widget.canvas
+      const set = widget.scene.primitives.add(new C.PointPrimitiveCollection())
+      for (let i = 0; i < points.length; i += 3)
+        set.add({
+          position: new C.Cartesian3(points[i] * 1000, points[i + 1] * 1000, points[i + 2] * 1000),
+          pixelSize: 2,
+        })
+      widget.camera.setView({ destination: new C.Cartesian3(0, 0, 22000000) })
+      draw = () => {
+        widget.camera.rotateRight(0.001)
+        widget.render()
+      }
+    } else {
+      const T =
+        engine === 'WebGL'
+          ? await import('../node_modules/three/build/three.module.js')
+          : await import('../node_modules/three/build/three.webgpu.js')
+      const r = engine === 'WebGL' ? new T.WebGLRenderer() : new T.WebGPURenderer()
+      if (r.init) await r.init()
+      if (engine === 'WebGPU' && !r.backend.isWebGPUBackend) throw Error('unavailable')
+      r.setSize(1920, 1080, false)
+      canvas = r.domElement
+      host.append(canvas)
+      const s = new T.Scene(),
+        c = new T.PerspectiveCamera(36, 16 / 9, 1, 1e6)
+      c.position.z = 22000
+      s.add(new T.Mesh(new T.SphereGeometry(6378, 192, 96), new T.MeshBasicMaterial()))
+      const g = new T.BufferGeometry()
+      g.setAttribute('position', new T.Float32BufferAttribute(points, 3))
+      s.add(new T.Points(g, new T.PointsMaterial({ size: 2, sizeAttenuation: false })))
+      draw = () => {
+        s.rotation.y += 0.001
+        r.render(s, c)
+      }
+    }
+    draw()
+    const init = performance.now() - start
+    let t
+    for (let i = 0; i <= 150; i++) {
+      await new Promise(requestAnimationFrame)
+      if (i === 30) t = performance.now()
+      draw()
+    }
+    document.title =
+      'RESULT ' +
+      JSON.stringify({
+        count: points.length / 3,
+        initMs: init,
+        size: [canvas.width, canvas.height],
+        fps: 120000 / (performance.now() - t),
+      })
+  } catch (e) {
+    document.title = 'RESULT ' + e.stack
+  }
+</script>

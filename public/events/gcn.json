@@ -1,0 +1,334 @@
+{
+  "source": "gcn",
+  "fetchedAt": 1797790142293,
+  "events": [
+    {
+      "id": "gcn:46540",
+      "source": "gcn",
+      "kind": "circular",
+      "at": 1797782041130,
+      "title": "EP-WXT trigger 01709323401: Xinglong 2.16-m optical observations of the likely flaring star",
+      "details": [
+        [
+          "Циркуляр",
+          "GCN 46540"
+        ],
+        [
+          "Метки GCN",
+          "X-ray Transient, Optical Transient"
+        ]
+      ]
+    },
+    {
+      "id": "gcn:46539",
+      "source": "gcn",
+      "kind": "circular",
+      "at": 1797781340386,
+      "title": "EP-WXT trigger 01709323401 : SVOM/C-GFT observations of a stellar flare",
+      "details": [
+        [
+          "Циркуляр",
+          "GCN 46539"
+        ],
+        [
+          "Метки GCN",
+          "X-ray Transient, Optical Transient"
+        ]
+      ]
+    },
+    {
+      "id": "gcn:46538",
+      "source": "gcn",
+      "kind": "circular",
+      "at": 1797780406086,
+      "title": "The EP trigger 01709323401: iTelescope confirmation of a stellar flare",
+      "details": [
+        [
+          "Циркуляр",
+          "GCN 46538"
+        ],
+        [
+          "Метки GCN",
+          "X-ray Transient"
+        ]
+      ]
+    },
+    {
+      "id": "gcn:46537",
+      "source": "gcn",
+      "kind": "circular",
+      "at": 1797777539623,
+      "title": "The EP-WXT trigger 01709323401 is likely a flaring star",
+      "details": [
+        [
+          "Циркуляр",
+          "GCN 46537"
+        ],
+        [
+          "Метки GCN",
+          "X-ray Transient"
+        ]
+      ]
+    },
+    {
+      "id": "gcn:46536",
+      "source": "gcn",
+      "kind": "circular",
+      "at": 1797777169641,
+      "title": "EP261220a: Xinglong optical upper limit",
+      "details": [
+        [
+          "Циркуляр",
+          "GCN 46536"
+        ],
+        [
+          "Событие GCN",
+          "EP261220a"
+        ],
+        [
+          "Метки GCN",
+          "X-ray Transient"
+        ]
+      ]
+    },
+    {
+      "id": "gcn:46535",
+      "source": "gcn",
+      "kind": "circular",
+      "at": 1797775448565,
+      "title": "EP261220a: refined analysis of the EP-WXT and follow-up EP-FXT observations",
+      "details": [
+        [
+          "Циркуляр",
+          "GCN 46535"
+        ],
+        [
+          "Событие GCN",
+          "EP261220a"
+        ],
+        [
+          "Метки GCN",
+          "X-ray Transient"
+        ]
+      ]
+    },
+    {
+      "id": "gcn:46534",
+      "source": "gcn",
+      "kind": "circular",
+      "at": 1797773794925,
+      "title": "EP Alert 261220.54: Global MASTER-Net observations report",
+      "details": [
+        [
+          "Циркуляр",
+          "GCN 46534"
+        ],
+        [
+          "Метки GCN",
+          "X-ray Transient, Optical Transient"
+        ]
+      ]
+    },
+    {
+      "id": "gcn:46533",
+      "source": "gcn",
+      "kind": "circular",
+      "at": 1797770740257,
+      "title": "EP261220a: Global MASTER-Net observations report",
+      "details": [
+        [
+          "Циркуляр",
+          "GCN 46533"
+        ],
+        [
+          "Событие GCN",
+          "EP261220a"
+        ],
+        [
+          "Метки GCN",
+          "X-ray Transient, Optical Transient"
+        ]
+      ]
+    },
+    {
+      "id": "gcn:46532",
+      "source": "gcn",
+      "kind": "circular",
+      "at": 1797764266436,
+      "title": "GRB 261219F: GECAM-B observation",
+      "details": [
+        [
+          "Циркуляр",
+          "GCN 46532"
+        ],
+        [
+          "Событие GCN",
+          "GRB 261219F"
+        ],
+        [
+          "Метки GCN",
+          "GRB, Gamma-ray Transient"
+        ]
+      ]
+    },
+    {
+      "id": "gcn:46531",
+      "source": "gcn",
+      "kind": "circular",
+      "at": 1797764190161,
+      "title": "GRB 261219E: GECAM-B observation",
+      "details": [
+        [
+          "Циркуляр",
+          "GCN 46531"
+        ],
+        [
+          "Событие GCN",
+          "GRB 261219E"
+        ],
+        [
+          "Метки GCN",
+          "GRB, Gamma-ray Transient"
+        ]
+      ]
+    }
+  ],
+  "previous": {
+    "source": "gcn",
+    "fetchedAt": 1797772487942,
+    "events": [
+      {
+        "id": "gcn:46533",
+        "source": "gcn",
+        "kind": "circular",
+        "at": 1797770740257,
+        "title": "EP261220a: Global MASTER-Net observations report",
+        "details": [
+          [
+            "Циркуляр",
+            "GCN 46533"
+          ],
+          [
+            "Событие GCN",
+            "EP261220a"
+          ],
+          [
+            "Метки GCN",
+            "X-ray Transient, Optical Transient"
+          ]
+        ]
+      },
+      {
+        "id": "gcn:46532",
+        "source": "gcn",
+        "kind": "circular",
+        "at": 1797764266436,
+        "title": "GRB 261219F: GECAM-B observation",
+        "details": [
+          [
+            "Циркуляр",
+            "GCN 46532"
+          ],
+          [
+            "Событие GCN",
+            "GRB 261219F"
+          ],
+          [
+            "Метки GCN",
+            "GRB, Gamma-ray Transient"
+          ]
+        ]
+      },
+      {
+        "id": "gcn:46531",
+        "source": "gcn",
+        "kind": "circular",
+        "at": 1797764190161,
+        "title": "GRB 261219E: GECAM-B observation",
+        "details": [
+          [
+            "Циркуляр",
+            "GCN 46531"
+          ],
+          [
+            "Событие GCN",
+            "GRB 261219E"
+          ],
+          [
+            "Метки GCN",
+            "GRB, Gamma-ray Transient"
+          ]
+        ]
+      },
+      {
+        "id": "gcn:46530",
+        "source": "gcn",
+        "kind": "circular",
+        "at": 1797764057665,
+        "title": "GRB 261210A: SVOM/GRM observation",
+        "details": [
+          [
+            "Циркуляр",
+            "GCN 46530"
+          ],
+          [
+            "Событие GCN",
+            "GRB 261210A"
+          ],
+          [
+            "Метки GCN",
+            "GRB, X-ray Transient"
+          ]
+        ]
+      },
+      {
+        "id": "gcn:46529",
+        "source": "gcn",
+        "kind": "circular",
+        "at": 1797760123141,
+        "title": "EP261220a: SVOM/VT optical upper limits",
+        "details": [
+          [
+            "Циркуляр",
+            "GCN 46529"
+          ],
+          [
+            "Событие GCN",
+            "EP261220a"
+          ],
+          [
+            "Метки GCN",
+            "X-ray Transient, Optical Transient"
+          ]
+        ]
+      },
+      {
+        "id": "gcn:46528",
+        "source": "gcn",
+        "kind": "circular",
+        "at": 1797753684794,
+        "title": "EP261216a/GRB 261216B Second EP-FXT follow-up observation",
+        "details": [
+          [
+            "Циркуляр",
+            "GCN 46528"
+          ],
+          [
+            "Событие GCN",
+            "EP261216a"
+          ],
+          [
+            "Метки GCN",
+            "GRB, X-ray Transient"
+          ],
+          [
+            "Версия",
+            "2"
+          ]
+        ],
+        "revision": 1797764316487,
+        "status": "correction"
+      }
+    ]
+  }
+}

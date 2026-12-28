@@ -1,0 +1,465 @@
+#pilot-side:has(.rich:not([hidden])) {
+  max-width: none;
+}
+#pilot-action.rich {
+  width: clamp(312px, 25vw, 348px);
+  max-height: min(660px, calc(100vh - 296px));
+}
+#pilot .rich #pilot-name {
+  font-size: clamp(23px, 2vw, 28px);
+}
+#pilot-tabs {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 12px 0 15px;
+  border-bottom: 1px solid #444;
+}
+#pilot-tabs button {
+  position: relative;
+  min-height: 36px;
+  font-size: 12px;
+  font-weight: 650;
+  color: #bdbdbd;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+}
+#pilot-tabs button:hover,
+#pilot-tabs button[aria-pressed='true'] {
+  color: white;
+}
+#pilot-tabs button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: white;
+}
+#pilot-tabs svg {
+  display: none;
+}
+.rich .summary-actions {
+  gap: 0;
+}
+#pilot-image {
+  font-size: 12px;
+  font-weight: 610;
+  padding: 0 6px;
+}
+#pilot-guide p,
+#pilot-sources p {
+  margin: 0 0 13px;
+  font-size: 13px;
+  line-height: 1.64;
+  color: #ededed;
+  user-select: text;
+}
+#pilot-guide h3,
+#pilot-sources h3 {
+  margin: 18px 0 6px;
+  font-weight: 700;
+  font-size: 13px;
+}
+#pilot .rich #pilot-data {
+  grid-template-columns: minmax(0, 1fr) minmax(auto, max-content);
+  margin: 0;
+  border: none;
+  padding: 0;
+  align-items: baseline;
+}
+#pilot-sources {
+  margin-top: 15px;
+  border-top: var(--line);
+  padding-top: 14px;
+}
+#pilot :is(#pilot-sources, .comparison) p {
+  font-size: 12px;
+  color: var(--muted);
+}
+#pilot .components,
+.planet-links {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+#pilot .components {
+  margin: 2px 0 10px;
+}
+.components span {
+  margin-right: auto;
+  color: var(--muted);
+}
+#pilot .host-link {
+  justify-content: space-between;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 680;
+  margin-bottom: 5px;
+}
+#pilot .host-link:hover {
+  text-decoration: underline;
+  background: none;
+}
+.planet-count {
+  margin: 6px 0 10px;
+  font-size: 13px;
+  font-weight: 660;
+}
+#pilot :is(.planet-links, .components) button {
+  min-width: 30px;
+  width: 32px;
+  height: 32px;
+  min-height: 30px;
+  padding: 0;
+  justify-content: center;
+  border: 1px solid #555;
+  font-size: 13px;
+  font-weight: 690;
+  color: white;
+}
+#pilot :is(.planet-links, .components) button[aria-current='true'] {
+  background: white;
+  color: #111;
+}
+#pilot-members .planet-links {
+  margin: 7px 6px 1px;
+  border-top: 1px solid #444;
+  padding-top: 11px;
+}
+#pilot-guide small,
+#pilot-sources small,
+.comparison small {
+  display: block;
+  color: #bdbdbd;
+  margin-top: 10px;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+#pilot :is(#pilot-sources, #pilot-guide, #viewer-credit) a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #dedede;
+  text-decoration: none;
+  font-size: 12px;
+  line-height: 1.5;
+  min-height: 30px;
+  user-select: text;
+  overflow-wrap: anywhere;
+  gap: 6px;
+}
+#pilot :is(#pilot-sources, #pilot-guide, #viewer-credit) a:hover {
+  text-decoration: underline;
+  color: white;
+}
+#pilot-comparisons {
+  right: calc(var(--side) + 60px);
+  top: 48.5%;
+  transform: translateY(-50%);
+  width: clamp(246px, 19vw, 286px);
+  padding: 22px;
+  animation: open-pane 0.28s ease-out;
+}
+#pilot.searching #pilot-comparisons {
+  display: none;
+}
+#pilot .comparison h3 {
+  font-size: 15px;
+  font-weight: 650;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.size-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 22px 0 5px;
+}
+.size-row strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 560;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+#pilot .size-row small {
+  margin-top: 2px;
+  text-wrap: balance;
+}
+.disks {
+  position: relative;
+  width: 38%;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.disks i,
+.disks b {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 100%;
+}
+.disks i {
+  outline: 1px dashed #ddd;
+  outline-offset: 1px;
+}
+.disks b {
+  background: radial-gradient(circle at 35% 29%, #fafafa, #bbb 40%, #555 83%);
+  box-shadow: inset 0 0 0 1px #ffffff90;
+  animation: reveal-data 0.54s ease-out both;
+}
+.disks i {
+  z-index: 1;
+}
+.metric {
+  margin: 23px 0;
+}
+.metric > div:first-child {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  color: #dadada;
+}
+.metric strong {
+  color: white;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 640;
+  white-space: nowrap;
+}
+.metric-track {
+  position: relative;
+  margin-top: 10px;
+  height: 3px;
+  background: #4d4d4d;
+}
+.metric-track b {
+  position: absolute;
+  top: -4px;
+  height: 11px;
+  border-left: 1px solid #eee;
+}
+.metric-track i {
+  display: block;
+  position: relative;
+  height: 100%;
+  background: #fff;
+  transform-origin: left;
+  animation: draw-metric 0.58s cubic-bezier(0.16, 0.76, 0.25, 1) var(--delay) both;
+}
+.metric-track i::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: -2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 0 1px #111;
+}
+#pilot .comparison p {
+  margin: 15px 0 0;
+  line-height: 1.6;
+}
+#pilot-model {
+  top: calc(var(--top) + 60px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  font-size: 11px;
+  color: var(--muted);
+  border-radius: 30px;
+  background: #000d;
+  white-space: nowrap;
+}
+#pilot-viewer {
+  margin: auto;
+  width: min(84vw, 1280px);
+  max-height: 94vh;
+  overflow: auto;
+  border: none;
+  background: #090909;
+  border-radius: 19px;
+  padding: 15px 23px 22px;
+  color: white;
+}
+#pilot-viewer::backdrop {
+  background: #000e;
+}
+.viewer-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 -4px 12px 0;
+}
+#viewer-language {
+  margin-left: auto;
+  font-weight: 700;
+}
+#viewer-image {
+  display: block;
+  object-fit: contain;
+  max-width: 100%;
+  height: min(64vh, calc(100vh - 260px));
+  margin: auto;
+}
+.viewer-caption {
+  max-width: 780px;
+  margin: 17px auto 0;
+}
+#viewer-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+}
+#viewer-caption {
+  margin: 7px 0;
+  line-height: 1.5;
+  color: #eee;
+}
+#viewer-credit {
+  display: flex;
+  gap: 20px;
+}
+@keyframes reveal-data {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes draw-metric {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (max-width: 1120px) {
+  #pilot-action.rich {
+    width: 304px;
+  }
+  #pilot-tabs {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .comparison {
+    padding: 0 5px 0 3px;
+  }
+  .disks {
+    width: 28%;
+  }
+  #pilot .size-row {
+    margin-top: 14px;
+  }
+  .metric {
+    margin: 15px 0;
+  }
+}
+@media (max-height: 740px) {
+  #pilot-action.rich {
+    max-height: calc(100vh - 228px);
+  }
+  #pilot-tabs {
+    margin: 6px 0 11px;
+  }
+  #pilot-tabs button {
+    min-height: 31px;
+  }
+  #pilot-model {
+    top: calc(var(--top) + 46px);
+    padding: 4px 9px;
+  }
+  #pilot .rich #pilot-name {
+    font-size: 22px;
+  }
+  #pilot-guide p {
+    font-size: 12.5px;
+    line-height: 1.5;
+    margin-bottom: 9px;
+  }
+  .planet-count {
+    margin: 6px 0;
+  }
+  #pilot-comparisons {
+    padding: 18px;
+  }
+  .metric {
+    margin: 16px 0;
+  }
+  .rich #pilot-group {
+    margin-top: 4px;
+  }
+}
+@media (max-height: 740px) and (max-width: 1120px) {
+  #pilot .rich:has(#pilot-summary[aria-pressed='true']) #pilot-guide .components,
+  #pilot .rich:has(#pilot-summary[aria-pressed='true']) .planet-count {
+    margin: 2px 0;
+  }
+  #pilot .rich:has(#pilot-summary[aria-pressed='true']) #pilot-guide p {
+    margin-bottom: 5px;
+  }
+  #pilot .rich .summary-actions {
+    margin-top: 10px;
+  }
+  #pilot .rich #pilot-tabs {
+    margin: 4px 0 8px;
+  }
+  #pilot .rich #pilot-image {
+    gap: 4px;
+    padding-right: 2px;
+  }
+  #pilot .rich #pilot-explore {
+    padding: 0 12px;
+  }
+  #pilot .comparison p {
+    display: none;
+  }
+  .rich:has(#pilot-compare[aria-pressed='true']) #pilot-group {
+    display: none;
+  }
+  #pilot .comparison h3 {
+    font-size: 13px;
+  }
+  #pilot .size-row {
+    margin-top: 7px;
+    gap: 13px;
+  }
+  .disks {
+    width: 39px;
+    margin-left: 2px;
+  }
+  .size-row strong {
+    display: inline;
+    margin-left: 12px;
+    font-size: 15px;
+  }
+  #pilot .size-row small {
+    margin-top: 0;
+  }
+  .metric {
+    margin: 8px 0;
+  }
+  .metric strong {
+    font-size: 13px;
+  }
+  .metric-track {
+    height: 2px;
+    margin-top: 5px;
+  }
+  #pilot-guide .comparison > small {
+    margin-top: 6px;
+  }
+  #pilot-guide .comparison p {
+    margin-top: 12px;
+  }
+  #pilot-guide .components {
+    margin-bottom: 5px;
+  }
+  #pilot-guide small {
+    margin-top: 5px;
+  }
+}

@@ -1,0 +1,43 @@
+Gaia Data Release 3 (DR3) — ORBIT offline selection
+Credit: ESA, Gaia DPAC
+
+ORBIT uses data from the European Space Agency's Gaia mission, processed by
+the Gaia Data Processing and Analysis Consortium (DPAC). National institutions,
+especially those participating in the Gaia Multilateral Agreement, fund DPAC.
+https://www.cosmos.esa.int/gaia
+https://www.cosmos.esa.int/web/gaia/dpac/consortium
+https://gea.esac.esa.int/archive/documentation/GDR3/Miscellaneous/sec_credit_and_citation_instructions/
+
+Gaia Collaboration et al. (2016), The Gaia mission, A&A 595, A1.
+https://doi.org/10.1051/0004-6361/201629272
+Gaia Collaboration et al. (2023), Gaia Data Release 3. Summary of the
+content and survey properties, A&A 674, A1.
+https://doi.org/10.1051/0004-6361/202243940
+
+Gaia data and this adaptation — CC BY-NC 3.0 IGO
+https://creativecommons.org/licenses/by-nc/3.0/igo/
+https://www.cosmos.esa.int/web/gaia-users/license
+ESA requires a prior authorization request for commercial use of data and
+derived products. Contact data.licences@esa.int.
+https://www.cosmos.esa.int/web/esdc/terms-and-conditions
+
+ORBIT adaptation
+The Gaia ESA Archive supplied gaiadr3.gaia_source and lum_flame from
+gaiadr3.astrophysical_parameters, joined on source_id.
+https://gea.esac.esa.int/tap-server/tap/sync
+https://gea.esac.esa.int/archive/documentation/GDR3/
+
+The all-sky selection covers 7 ≤ G < 10. Additional sources at G ≥ 10 have
+parallax ≥ 50 mas and parallax_over_error ≥ 10, or fall within 2° of
+ICRS (56.75°, +24.117°) in the Pleiades field with G < 16. The field includes
+foreground and background sources. ORBIT removes duplicate source IDs and
+suppresses matches within 3 arcsec of the separate HYG layer at J2016.0.
+This positional rule can also suppress close companions.
+
+ORBIT stores selected fields in octree leaves sorted by G with a separate
+source ID index. Positions are ICRS at J2016.0 TCB. Coordinates use binary64
+degrees, source IDs use 64-bit integers, and other columns use binary32 with
+NaN for missing measurements. Columns in order are source_id, ra, dec,
+phot_g_mean_mag, bp_rp, parallax and parallax_error (mas), pmra and pmdec
+(mas/yr), radial_velocity (km/s), teff_gspphot (K), lum_flame (L☉), and ruwe.
+The local manifest records the latest download time in UTC.

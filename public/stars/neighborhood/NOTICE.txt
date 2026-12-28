@@ -1,0 +1,30 @@
+ORBIT — local stellar coordinates at J2016.0
+Adapted on 2026-12-28 from the two offline selections distributed alongside
+this directory. Each N100 file keeps the Gaia section first and HYG second.
+The same credits apply to the corresponding sections of ../neighborhood.json.
+
+Gaia Data Release 3 (DR3)
+Credit: ESA, Gaia DPAC
+Source and adaptation: CC BY-NC 3.0 IGO
+https://creativecommons.org/licenses/by-nc/3.0/igo/
+https://www.cosmos.esa.int/gaia
+See ../gaia/NOTICE.txt for the source archive, original selection,
+acknowledgements, citations and commercial use conditions.
+
+ORBIT retains positive parallaxes of at least 10 mas and at least ten
+times their formal uncertainty. Positions use inverse parallax, right
+ascension and declination. The photometric fields are G and BP-RP.
+
+HYG Database v4.1 by David Nash / Astronexus
+Source and adaptation: Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+https://github.com/astronexus/HYG-Database/tree/main/hyg/CURRENT
+See ../NOTICE.txt for the input selection and units.
+
+ORBIT propagates the HYG coordinates from J2000.0 to J2016.0 using
+the tabulated velocities. The photometric fields are V and B-V.
+The corresponding proper names in hyg-spatial-names.json come from
+the same HYG selection and retain its attribution and license.
+
+Both sections use equatorial Cartesian coordinates within 100 parsecs.
+The snapshot retains catalog IDs. Source coverage is incomplete.

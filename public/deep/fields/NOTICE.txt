@@ -1,0 +1,64 @@
+ORBIT deep-sky photographs
+===========================
+
+These 21 JPEG files are public archive releases and one survey cutout. The
+importer preserves each file byte for byte. The renderer projects each field
+onto the sky and fades its boundary. Composite colours and wavelength choices
+are those of the original releases. A field may show only the central region
+of an object, particularly for the M3 and M13 globular clusters.
+
+Attribution and reuse
+---------------------
+
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+The accompanying manifest.json is part of this notice. Each entry identifies
+the local file, the full publisher credit, the source page (url), the JPEG
+download (imageUrl) and the SHA-256 digest of the downloaded file. Retain the
+full credit with its corresponding image, legible and visible. Link to the
+source and license online and indicate changes. The publishers and observers
+do not endorse ORBIT.
+
+ESA/Hubble image gallery
+https://esahubble.org/copyright/
+
+M1, M3, M13, M31, M33, M42, M51, M57, M81, M82, M87, M101, M104 and NGC 7293.
+M31 and M33 are the published Digitized Sky Survey 2 colour composites
+heic1112f and heic1901f. The license here refers to those gallery releases.
+The original photographic plates and the raw survey archive have separate
+terms. The Space Telescope Science Institute produced the Digitized Sky
+Surveys under US Government grant NAG W-2166. The survey used the Oschin
+Schmidt Telescope at Palomar and the UK Schmidt Telescope in Australia.
+https://archive.stsci.edu/publishing/data-use
+
+European Southern Observatory image gallery
+https://www.eso.org/public/outreach/copyright/
+
+M8, M16, M20, M27, NGC 3372 and NGC 5139. NGC 3372 uses VISTA infrared data.
+The JPEG metadata for all twenty ESA/Hubble and ESO releases explicitly
+identifies CC BY 4.0.
+
+DESI Legacy Imaging Surveys Sky Viewer
+https://www.legacysurvey.org/acknowledgment/
+
+Coma cluster (Abell 1656), Legacy Surveys DR10 layer, 2048 × 2048 pixels.
+Legacy Surveys / D. Lang (Perimeter Institute)
+
+Registration and reproduction
+-----------------------------
+
+Run python3 tools/deep-fields.py from the repository root. The importer
+checks the snapshot hashes before writing the JPEGs and manifest. Gallery
+files include embedded Astronomy Visualization Metadata (AVM). The importer
+uses the original reference dimensions, pixel, scale, rotation and sky
+coordinates to locate the frame center. The Coma cutout uses the requested
+plate scale and center.
+
+Coordinates are ICRS right ascension and declination in degrees. Width and
+height give the full angular spans of a tangent-plane frame. "northRight" is
+the clockwise angle from image up to local celestial north. "defaultFov" is a
+vertical camera angle chosen for viewing. Image centers can differ from
+catalog object positions. The registration supports visual exploration and
+does not model optical distortion, epoch-dependent stellar motion or the
+photometric response of the instruments.

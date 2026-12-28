@@ -1,0 +1,49 @@
+OpenNGC in ORBIT
+
+openngc.json is an adaptation of OpenNGC by Mattia Verga and contributors.
+Copyright 2023 Mattia Verga <mattia.verga@tiscali.it>
+Both OpenNGC and this adapted database are licensed under Creative Commons
+Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+https://creativecommons.org/licenses/by-sa/4.0/
+The license covers the database. Other application assets have separate credits.
+
+Source and provenance
+https://github.com/mattiaverga/OpenNGC
+https://github.com/mattiaverga/OpenNGC/tree/d839b002484f4de9b3c3ead060df2bf12bc1e072/database_files
+https://github.com/mattiaverga/OpenNGC/blob/d839b002484f4de9b3c3ead060df2bf12bc1e072/NGC_guide.txt
+
+The source revision dates to 2026-12-13. ORBIT retrieved NGC.csv and
+addendum.csv on 2026-12-19. See the original Sources column and catalog
+guide for the per-object references. OpenNGC draws on NASA/IPAC Extragalactic
+Database (NED, JPL/Caltech under contract with NASA), HyperLEDA, SIMBAD
+(CDS, Strasbourg), HEASARC, Harold Corwin's NGC/IC positions and notes, and
+additional sources for common names.
+
+Changes by ORBIT
+
+Run python3 tools/deep-catalog.py to reproduce this file. The importer
+checks both inputs against their pinned SHA-256 digests. It retains 12,161
+records from the 14,034 input rows. It excludes single and double stars,
+novae, nonexistent, duplicate and unclassified entries, with two Messier
+exceptions, M 40 (double star) and M 73 (Other). Groups and their components
+remain distinct. The 110 Messier numbers refer to 109 primary records.
+Following the addendum, the disputed M 102 is an alias of M 101. NGC 5866
+remains independently searchable.
+
+ORBIT chooses Messier designations when present, normalizes number padding,
+and includes common names, nonconflicting NGC/IC cross-references, duplicate
+names and selected alternate catalog numbers. It retains these columns in
+order in each JSON array, with null for missing measurements.
+
+  Designation, aliases, OpenNGC type, J2000 right ascension and declination
+  (converted from sexagesimal to decimal degrees), major and minor axes
+  (arcminutes), position angle (degrees east of north), apparent magnitude
+  (V preferred, B otherwise), magnitude band, constellation, heliocentric
+  redshift, heliocentric radial velocity (km/s), Hubble morphology.
+
+IC 3322A's declination of +07:12:60.0 is carried into the next minute.
+NGC 6857's invalid position angle of 32767 becomes null. Angular sizes use
+the original catalog conventions. Optical and infrared measurements may
+differ and some cluster sizes refer to the central region. Photometric bands
+are distinct and source precision varies. Extra decimal places resulting
+from coordinate conversion do not imply observational accuracy.

@@ -1,0 +1,72 @@
+2MASS Redshift Survey (2MRS) • ORBIT local scientific dataset
+
+Source and credits
+
+John P. Huchra et al. (2012), “The 2MASS Redshift Survey—Description and
+Data Release”, The Astrophysical Journal Supplement Series 199, 26.
+American Astronomical Society / IOP Publishing.
+https://doi.org/10.1088/0067-0049/199/2/26
+
+Table 3, VizieR J/ApJS/199/26/table3, retrieved 2026-12-19T19:23:39Z
+through the Harvard mirror. https://doi.org/10.26093/cds/vizier.21990026
+VizieR is a service of CDS, Strasbourg, France.
+https://doi.org/10.26093/cds/vizier
+Ochsenbein, Bauer & Marcout (2000), A&AS 143, 23.
+
+The Two Micron All Sky Survey (2MASS) was carried out by the University of
+Massachusetts and IPAC at Caltech with funding from NASA and NSF.
+https://www.ipac.caltech.edu/project/2mass
+The original 2MRS release combines its own measurements with redshifts
+from 578 publications. Please cite the source of each measurement used
+in research. The r_cz field retains its ADS/NED bibliographic code.
+See table 4 and https://heasarc.gsfc.nasa.gov/W3Browse/catalog/twomassrsc.html
+
+Rights
+
+The catalog identifies https://cds.unistra.fr/vizier-org/licences_vizier.html
+as its rights reference. Original data producers retain their rights.
+ORBIT grants no additional license for the third-party data. The specific
+terms for public redistribution or commercial use of this extract remain
+unconfirmed. Verify them with CDS and the publisher before such use.
+
+Reproduction and selection
+
+Run python3 tools/deep-redshift.py from the repository root. The importer
+uses .qa/deep-redshift-table3.tsv when present or downloads the original
+query from VizieR. It trims field padding, selects positive cz and sorts
+by cz then ID. It verifies the normalized 2mrs.tsv file against SHA-256
+559cd24276b29544de7ea8c421244e2eca1f37a6c125e3ed7dc509b2150c2861.
+
+Of 44,599 input records, 1,066 lack cz and 26 have cz <= 0. Those records
+cannot be placed at positive radii by the chosen convention. The extract
+contains 43,507 unique galaxies. The parent survey covers about 91% of
+the sky, with a nominal Ks limit of 11.75 mag. It omits low Galactic
+latitudes (|b| < 5 degrees, or 8 degrees toward the Galactic bulge).
+Angular gaps and thinning at large radii reflect survey selection.
+
+Tab-separated fields
+
+ID                 2MASS Extended Source Catalog or Large Galaxy Atlas ID
+RAJ2000, DEJ2000   FK5 J2000 right ascension and declination in degrees
+cz, e_cz           Solar System barycentric redshift times c and reported
+                   uncertainty in km/s. The file preserves 787 zero errors,
+                   which ORBIT treats as unavailable precision.
+n_cz               Source code. C = CTIO, D = McDonald, F = FLWO,
+                   M = alternative NED, N = default NED, O = ZCAT,
+                   S = SDSS-DR8, 6 = 6dFGS-DR3.
+r_cz               Redshift source reference
+Kcmag, e_Kcmag     Extinction-corrected isophotal Ks magnitude and error
+
+Display model
+
+ORBIT derives z = cz / c with c = 299792.458 km/s. It plots a linear
+redshift-space radius D = cz / H0 in Mpc, adopting H0 = 70 km/s/Mpc.
+The J2000 Cartesian coordinates in Mpc are
+D * (cos(Dec) cos(RA), cos(Dec) sin(RA), sin(Dec)).
+This low-redshift approximation is a display convention. It provides
+no independent distance measurement. No correction for local flows or
+motion relative to the cosmic microwave background is applied. Peculiar
+velocities can dominate nearby redshifts and elongate clusters along
+the line of sight. The quoted cz errors exclude these effects.
+https://ned.ipac.caltech.edu/help/zdef.html
+https://doi.org/10.3847/1538-3881/153/1/37

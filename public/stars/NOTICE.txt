@@ -1,0 +1,14 @@
+hyg-v41.json — HYG Database v4.1 by David Nash / Astronexus
+Source archive: https://github.com/astronexus/HYG-Database/tree/main/hyg/CURRENT
+Project: https://www.astronexus.com/hyg
+Source and this adaptation: Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+ORBIT adaptation (2026-12-19): selected apparent visual magnitude <= 7.6,
+excluding the Sun, sorted by magnitude, converted from CSV to JSON arrays.
+Columns: HYG ID, V, B-V (null when missing), x, y, z, vx, vy, vz.
+Positions are EQJ J2000 in pc, velocities in pc/year. Distances of 100000 pc
+are HYG sentinels. Only normalized directions are used for rendering.
+The atlas omits sentinel distances from readouts. hyg-names.json maps
+HYG IDs in this subset to the 379 nonempty proper names in the CSV.
+The same attribution and CC BY-SA 4.0 terms apply to this adaptation.

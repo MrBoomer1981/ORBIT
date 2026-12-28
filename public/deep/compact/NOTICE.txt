@@ -1,0 +1,98 @@
+ORBIT deep-sky archive and supplemental records
+
+These credits cover the four JPEGs in this directory and the additional
+object records and distances in src/engine/deep.ts. OpenNGC has a separate
+notice in ../catalog/NOTICE.txt. Years refer to image releases. Sky positions
+are equatorial directions in degrees. Distances, masses and spin periods
+are approximate. The images use the colours and scales of their publishers.
+
+Event Horizon Telescope (EHT)
+
+sgr.jpg — Sagittarius A* (dso-sgr), released in 2022
+Credit: EHT Collaboration
+https://www.eso.org/public/images/eso2208-eht-mwa/
+https://cdn.eso.org/images/screen/eso2208-eht-mwa.jpg
+https://www.eso.org/public/news/eso2208/
+27,000 light-years and 4 million solar masses.
+Image reference position (RA, Dec) = (266.416815837, -29.0078430557).
+
+m87.jpg — M87* (dso-m87star), released in 2019
+Credit: EHT Collaboration
+https://www.eso.org/public/images/eso1907a/
+https://cdn.eso.org/images/screen/eso1907a.jpg
+https://www.eso.org/public/news/eso1907/
+55 million light-years and 6.5 billion solar masses.
+Image reference position (RA, Dec) = (187.70593075, +12.39112325).
+
+Both images reconstruct radio emission from observations made in 2017.
+ORBIT uses Spatial.ReferenceValue from the Astronomy Visualization Metadata
+(AVM) in each JPEG for pointing. The digits identify the image reference
+position without implying an independent measurement of the black hole.
+
+ESO distributes these images under Creative Commons Attribution 4.0
+International (CC BY 4.0). Retain the full visible credit next to each
+image, link to the source online and identify any changes on redistribution.
+ORBIT uses the screen JPEGs under local filenames.
+https://www.eso.org/public/copyright/
+https://creativecommons.org/licenses/by/4.0/
+
+Chandra X-ray Observatory
+
+crab.jpg — PSR J0534+2200 (dso-crab), released in 2018
+Credit: X-ray: NASA/CXC/SAO; Optical: NASA/STScI; Infrared: NASA-JPL-Caltech
+https://chandra.harvard.edu/photo/2018/crab/
+https://chandra.harvard.edu/photo/2018/crab/crab.jpg
+The composite shows the surrounding Crab Nebula. The pointing position is
+the J2000 pulsar position from NASA HEASARC CRABTIME (05h 34m 31.973s,
++22° 00′ 52.061″). NASA gives 6,500 light-years and a 33 ms spin period.
+https://heasarc.gsfc.nasa.gov/W3Browse/star-catalog/crabtime.html
+https://science.nasa.gov/asset/hubble/multiwavelength-crab-nebula/
+
+vela.jpg — PSR J0835-4510 (dso-vela), released in 2013
+Credit: NASA/CXC/Univ of Toronto/M.Durant et al
+https://chandra.harvard.edu/photo/2013/vela/
+https://chandra.harvard.edu/photo/2013/vela/vela_lg.jpg
+Chandra gives the J2000 position (08h 35m 20.60s, -45° 10′ 35.00″) and
+1,000 light-years for the pulsar in this X-ray image. The accompanying
+Chandra transcript gives a spin period of 89 ms.
+https://chandra.harvard.edu/resources/podcasts/ts/ts070113.html
+
+The Smithsonian Astrophysical Observatory produced Chandra material for
+NASA under contract NAS8-03060. It asserts no copyright for Chandra content
+and requests acknowledgement under NASA's guidelines. Contributors may
+retain rights to third-party material, including composite components.
+Consult the credited institutions about any separate rights. The policies
+do not grant rights to logos or imply institutional endorsement of ORBIT.
+https://chandra.harvard.edu/photo/image_use.html
+https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+Coma Cluster — Abell 1656 (dso-coma)
+
+ORBIT uses the direction encoded in BAX 194.9531+27.9807, an identifier
+listed by SIMBAD for ACO 1656. Different cluster-centre definitions can
+give different positions. This work has made use of the SIMBAD database,
+operated at CDS, Strasbourg, France. NASA Photojournal gives a distance of
+330 million light-years and a rounded redshift of z = 0.023.
+https://simbad.cds.unistra.fr/simbad/sim-id?Ident=ACO+1656
+https://science.nasa.gov/photojournal/coma-cluster-of-galaxies/
+
+Messier distances
+
+The following light-year estimates use the Distance field for each entry
+in NASA's Hubble Messier Catalog. Replace {number} with the unpadded number.
+https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/
+https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-{number}/
+
+ M 1        6,500      M 3       34,000      M 8        5,200
+ M13       25,000      M16        7,000      M17        5,500
+ M20        5,000      M27        1,200      M31    2,500,000
+ M33    3,000,000      M42        1,500      M45          445
+ M51   31,000,000      M57        2,000      M63   27,000,000
+ M64   17,000,000      M78        1,600      M81   11,600,000
+ M82   12,000,000      M100  56,000,000      M101  25,000,000
+ M104  28,000,000      M106  24,000,000
+
+For M87, ORBIT uses the ESO/EHT value of 55 million light-years for both
+the galaxy and its central black hole. NASA's Hubble catalog gives a
+slightly different estimate of 54 million light-years.
+https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-87/

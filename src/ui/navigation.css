@@ -1,0 +1,540 @@
+#position-tools,
+#transit,
+#map-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  top: clamp(98px, 12.5vh, 132px);
+  font-size: 12px;
+}
+#position-tools {
+  left: calc(var(--side) + 10px);
+}
+#position-tools button,
+#map-head button,
+#transit button {
+  height: 32px;
+  padding: 0 12px;
+  gap: 7px;
+  border-radius: 9px;
+}
+#position-tools svg,
+#pause-flight svg,
+#actions svg,
+#ruler svg {
+  color: var(--blue);
+}
+#representation {
+  color: #bacbdc;
+  margin-left: 7px;
+}
+#map-tools {
+  inset: 0;
+  pointer-events: none;
+}
+#transit,
+#map-head {
+  left: 57.6%;
+  transform: translateX(-50%);
+  position: absolute;
+  border-radius: 13px;
+  padding: 4px;
+  pointer-events: auto;
+}
+#transit {
+  overflow: hidden;
+}
+#transit i {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--blue);
+  transform-origin: left;
+  transform: scaleX(var(--progress));
+}
+#route,
+#map-title {
+  font-weight: 650;
+  letter-spacing: 0.015em;
+  margin: 0 10px;
+  max-width: 23vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#map-title {
+  color: var(--blue);
+}
+#transit button,
+#map-head #exit-map {
+  background: #9cd8ff15;
+  border: 1px solid #9ed5ff23;
+}
+#tempo {
+  height: 29px;
+  font-size: 12px;
+  padding: 0 5px;
+}
+#transit:not([hidden]) ~ #map-tools,
+.mapping #event-summary {
+  display: none;
+}
+#hud:has(#transit:not([hidden])) #event-summary {
+  display: none;
+}
+#actions {
+  margin-top: 11px;
+  display: grid;
+  grid-template-columns: 1fr 35px;
+  gap: 7px;
+  max-width: 274px;
+}
+#actions-row {
+  display: flex;
+  gap: 7px;
+  grid-column: 1/-1;
+}
+#actions button {
+  height: 34px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 640;
+  margin: 0;
+  padding: 0 10px;
+  gap: 7px;
+  background: #101923b5;
+  border: 1px solid #cfe8ff29;
+}
+#actions-row button {
+  flex: 1;
+}
+#actions button:hover,
+#actions #pin[aria-pressed='true'] {
+  background: #1b3444;
+  border-color: #96d8ff87;
+}
+#actions #fly-to {
+  background: #acdfff;
+  color: #092239;
+  border-color: #cfefff;
+}
+#actions #fly-to:hover {
+  background: #d2edff;
+}
+#actions #fly-to svg {
+  color: inherit;
+  fill: currentColor;
+}
+#actions #pin[aria-pressed='true'] svg {
+  fill: var(--blue);
+}
+#actions :is(#route-info, #occlusion) {
+  font-size: 12px;
+  line-height: 1.55;
+  grid-column: 1/-1;
+  color: #ffcf93;
+}
+#actions #route-info {
+  color: #b4cadb;
+}
+#route-info:empty {
+  display: none;
+}
+#location {
+  font-size: 13px;
+  margin-top: 8px;
+  pointer-events: auto;
+}
+#location .micro {
+  margin: 17px 0 5px;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--weak);
+}
+#observer-place {
+  color: #69eccf;
+  font-size: 13px;
+  font-weight: 650;
+  padding: 3px 0;
+}
+#observer-place::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #64f3cb20;
+  margin-left: 5px;
+}
+#hierarchy {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+#hierarchy button {
+  font-size: 12px;
+  color: #c5def3;
+  padding: 3px 0;
+  white-space: normal;
+  text-align: left;
+}
+#hierarchy button:hover,
+#observer-place:hover {
+  text-decoration: underline;
+}
+#hierarchy button:last-child {
+  color: #ffd39f;
+  font-weight: 750;
+}
+#hierarchy svg {
+  color: #8097b1;
+}
+#observer-distance {
+  font: 12px/1.6 var(--mono);
+  color: #e4effa;
+  margin: 6px 0 12px;
+}
+#ruler {
+  border-block: 1px solid var(--line);
+  padding: 10px 0;
+}
+#ruler summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #c5dfef;
+  font-size: 12px;
+}
+#ruler summary::after {
+  content: '+';
+  margin-left: auto;
+}
+#ruler[open] summary::after {
+  content: '−';
+}
+#ruler div {
+  margin: 10px 0;
+  display: flex;
+  gap: 6px;
+}
+#ruler select {
+  flex: 1;
+  height: 31px;
+  padding: 0 5px;
+  font-size: 12px;
+}
+#between {
+  font: 12px var(--mono);
+}
+#map-scale {
+  font: 12px var(--mono);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  position: absolute;
+  right: var(--side);
+  bottom: 134px;
+}
+#map-scale i {
+  height: 6px;
+  border: 1px solid #a9bcce;
+  border-top: none;
+}
+#map-scale small {
+  font: 11px 'Manrope Variable';
+  color: #b6c4d2;
+}
+#overlap-tip {
+  position: absolute;
+  left: 57.6%;
+  transform: translateX(-50%);
+  bottom: 145px;
+  color: #adbed2;
+  background: #060c14cf;
+  padding: 5px 9px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+#hud.mapping :is(#facts, #extra, #kind, #details, #approach, #distance) {
+  display: none;
+}
+#hud.mapping #object-heading {
+  margin: 0 0 9px;
+}
+#hud.mapping h1 {
+  font-size: clamp(24px, 2.5vw, 39px);
+}
+#hud.mapping #left {
+  top: 48%;
+}
+#hud:not(.mapping) #left:has(#actions:not([hidden])) {
+  top: 47.5%;
+}
+#hud:not(.mapping) #left:has(#actions:not([hidden])) #object-heading {
+  margin: 7px 0 15px;
+}
+#hud:not(.mapping) #left:has(#actions:not([hidden])) #details {
+  margin-top: 12px;
+}
+#hud.cinema.preview #left {
+  display: block;
+}
+#hud.cinema.preview #left :is(#facts, #extra, #details) {
+  display: none;
+}
+#hud.cinema:not(.preview) #position-tools {
+  opacity: 0.65;
+}
+#hud.cinema #position-tools:hover {
+  opacity: 1;
+}
+#hud.mapping #left,
+#hud.preview #left {
+  filter: drop-shadow(0 3px 12px #010509aa);
+}
+#hud .landmark {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 0;
+  height: 0;
+  color: #e3effb;
+  text-shadow: 0 1px 5px #000;
+  font-size: 12px;
+  font-weight: 630;
+  will-change: transform;
+}
+.landmark :is(span, i, b) {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.landmark i,
+.landmark span {
+  pointer-events: auto;
+}
+.landmark i {
+  margin: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tone);
+  border: 1px solid #fff9;
+  box-shadow: 0 0 8px var(--tone);
+}
+.landmark b {
+  height: 1px;
+  background: linear-gradient(to right, #c9e6ff55, #c9e6ff99);
+  transform-origin: 0 0;
+}
+.landmark span {
+  text-align: left;
+  background: #070e17c7;
+  line-height: 24px;
+  padding: 0 7px;
+  border-radius: 7px;
+  max-width: 172px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: 1px solid transparent;
+}
+.landmark:hover span,
+.landmark:focus-visible span {
+  background: #243c50;
+  border-color: #9fd7ff7d;
+}
+.landmark:is([data-role='target'], [data-role='observer'], [data-role='pinned'], [data-role='origin'])
+  span {
+  background: #0b141fef;
+  border-color: #91caee4a;
+  color: #a6dfff;
+}
+.landmark:is([data-role='target'], [data-role='observer'], [data-role='pinned'], [data-role='origin'])
+  i {
+  outline: 1px solid var(--tone);
+  outline-offset: 3px;
+}
+#markers .landmark[data-role='target'] {
+  --tone: #ffd39f !important;
+}
+#markers .landmark[data-role='target'] span {
+  color: #ffd39f;
+  border-color: #fdc28660;
+}
+#markers .landmark[data-role='observer'] span {
+  color: #76eed0;
+  border-color: #62ebcf55;
+}
+.landmark[data-role='observer']:not(.edge) i:before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  left: -30px;
+  width: 66px;
+  height: 66px;
+  background: conic-gradient(
+    from calc(90deg - var(--cone) / 2),
+    #50fbd881,
+    #64ffda40 var(--cone),
+    transparent var(--cone)
+  );
+  border-radius: 50%;
+  pointer-events: none;
+}
+.landmark.edge i {
+  width: 12px;
+  height: 12px;
+  margin: -6px;
+  background: var(--tone);
+  clip-path: polygon(0 0, 100% 50%, 0 100%, 24% 50%);
+  border-radius: 0;
+}
+.landmark.cluster span:after {
+  content: ' ↗';
+  color: var(--blue);
+}
+@media (max-height: 810px) {
+  #position-tools,
+  #transit,
+  #map-head {
+    top: 92px;
+  }
+  #hud #left:has(#actions:not([hidden])) #facts .row {
+    min-height: 29px;
+  }
+  #hud #left:has(#actions:not([hidden])) h1:not(.small) {
+    font-size: 36px;
+  }
+  #map-scale {
+    bottom: 111px;
+  }
+  #overlap-tip {
+    bottom: 118px;
+  }
+  #location .micro {
+    margin-top: 10px;
+  }
+}
+@media (max-height: 720px) {
+  #position-tools,
+  #transit,
+  #map-head {
+    top: 84px;
+  }
+  #hud #left:has(#actions:not([hidden])) {
+    transform: none;
+    top: 128px;
+    max-height: calc(100vh - 276px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    pointer-events: auto;
+    padding-right: 4px;
+  }
+  #hud #left:has(#actions:not([hidden])) #object-heading {
+    margin: 2px 0 4px;
+  }
+  #hud #left:has(#actions:not([hidden])) #facts .row:nth-child(n + 3) {
+    display: none;
+  }
+  #hud #left:has(#actions:not([hidden])) #details {
+    margin-top: 5px;
+    height: 27px;
+  }
+  #hud #left:has(#actions:not([hidden])) #extra {
+    margin-top: 4px;
+  }
+  #hud #left:has(#actions:not([hidden])) #actions {
+    margin-top: 7px;
+    gap: 4px;
+  }
+  #hud #left:has(#actions:not([hidden])) #actions button {
+    height: 30px;
+  }
+  #hud.mapping #left h1:not(.small) {
+    font-size: 27px;
+  }
+  #location .micro {
+    margin: 6px 0 2px;
+  }
+  #observer-distance {
+    margin: 3px 0 5px;
+    font-size: 11px;
+  }
+  #ruler {
+    padding: 6px 0;
+  }
+  #map-scale {
+    bottom: 98px;
+  }
+  #overlap-tip {
+    bottom: 140px;
+  }
+}
+@media (max-width: 1080px) {
+  #position-tools {
+    left: var(--side);
+  }
+  #actions button {
+    padding: 0 6px;
+    gap: 5px;
+  }
+  #map-title,
+  #route {
+    font-size: 11px;
+    max-width: 18vw;
+    margin: 0 5px;
+  }
+  #map-head button,
+  #transit button {
+    padding: 0 7px;
+  }
+  #position-tools #nav-back span {
+    display: none;
+  }
+  #map-scale small {
+    max-width: 174px;
+    text-align: right;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hud * {
+    transition: none !important;
+  }
+}
+
+@media (max-height: 720px) {
+  #hud.mapping #left:has(#actions:not([hidden])) {
+    top: 120px;
+    max-height: calc(100vh - 262px);
+  }
+  #hud.mapping #object-heading {
+    display: none;
+  }
+  #hud.mapping #location {
+    margin: 0;
+  }
+  #hud.mapping #ruler div {
+    margin: 5px 0;
+  }
+  #hud.mapping #ruler select {
+    height: 28px;
+  }
+  #hud.mapping #hierarchy {
+    gap: 2px;
+  }
+  #hud.mapping #hierarchy button {
+    font-size: 11.5px;
+  }
+  #hud.mapping #location .micro {
+    margin: 4px 0 0;
+  }
+  #hud.mapping #overlap-tip {
+    bottom: 150px;
+  }
+}

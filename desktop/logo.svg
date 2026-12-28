@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>ORBIT</title>
+  <defs>
+    <path id="tile" d="M398 100H626
+      C732 100 785 100 835 131C859 146 878 165 893 189C924 239 924 292 924 398
+      V626C924 732 924 785 893 835C878 859 859 878 835 893C785 924 732 924 626 924
+      H398C292 924 239 924 189 893C165 878 146 859 131 835C100 785 100 732 100 626
+      V398C100 292 100 239 131 189C146 165 165 146 189 131C239 100 292 100 398 100Z"/>
+    <radialGradient id="space" cx="30%" cy="-18%" r="119%">
+      <stop stop-color="#324558"/>
+      <stop offset=".48" stop-color="#111d2a"/>
+      <stop offset="1" stop-color="#03060a"/>
+    </radialGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#c5e0ff" stop-opacity=".5"/>
+      <stop offset=".53" stop-color="#7798bc" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#192533" stop-opacity=".75"/>
+    </linearGradient>
+    <filter id="shadow" x="-14%" y="-14%" width="128%" height="128%">
+      <feGaussianBlur stdDeviation="17"/>
+    </filter>
+  </defs>
+  <use xlink:href="#tile" transform="translate(0 16)" opacity=".34" filter="url(#shadow)"/>
+  <use xlink:href="#tile" fill="url(#space)" stroke="url(#rim)" stroke-width="4"/>
+  <!-- The 42-unit mark in src/ui/layout.ts, centred inside the macOS safe area. -->
+  <g transform="translate(512 512) scale(17) translate(-21 -21)" fill="none" stroke="#fff">
+    <circle cx="21" cy="21" r="13.8" stroke-width="2.35"/>
+    <path d="M7.4 23.8C-7 41 13 34 27 23S46 2 31.7 11" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="33.3" cy="17.4" r="3.6" fill="#86d8ff" stroke="#03060a" stroke-width="1.4"/>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+# NASA General Coordinates Network Circulars
+
+ORBIT reads recent [General Coordinates Network (GCN) Circulars](https://gcn.nasa.gov/circulars), preliminary reports supplied by the research community. Each row represents one publication. Several publications may discuss the same event, including follow-up observations, upper limits and corrections. Counts describe the reports collected by this installation. The feed does not measure a rate of astrophysical events.
+
+## Coverage and provenance
+
+The [public Atom index](https://gcn.nasa.gov/circulars.atom) returned ten links without timestamps on December 20, 2026. A refresh takes the first ten and reads each numbered JSON record in sequence. The adapter uses HTTPS without credentials and constructs every URL from the fixed NASA origin and a validated number. It discards full text, contact fields and unrelated metadata before crossing the Electron process boundary. Only a complete, validated batch can advance the archive. A broken response, a mismatched number or a change to the expected index format leaves the prior snapshot available.
+
+The [bundled snapshots](../public/events/gcn.json) were retrieved on December 20, 2026 at 13:14:47 and 18:09:02 UTC. The first six reports and the subsequent ten have three IDs in common. Together they cover 13 distinct publications. The original reports are [46540](https://gcn.nasa.gov/circulars/46540), [46539](https://gcn.nasa.gov/circulars/46539), [46538](https://gcn.nasa.gov/circulars/46538), [46537](https://gcn.nasa.gov/circulars/46537), [46536](https://gcn.nasa.gov/circulars/46536), [46535](https://gcn.nasa.gov/circulars/46535), [46534](https://gcn.nasa.gov/circulars/46534), [46533](https://gcn.nasa.gov/circulars/46533), [46532](https://gcn.nasa.gov/circulars/46532), [46531](https://gcn.nasa.gov/circulars/46531), [46530](https://gcn.nasa.gov/circulars/46530), [46529](https://gcn.nasa.gov/circulars/46529) and [46528](https://gcn.nasa.gov/circulars/46528). To replace the sample with a fresh selection, run `node tools/gcn.mjs` from the repository root using Node 24. The importer retains one previous snapshot under its own retrieval time. It uses the same [collector](../desktop/gcn.cjs) and [parser](../src/monitor/gcn.ts) as the app.
+
+The [archive guide](https://gcn.nasa.gov/docs/circulars/archive) and [GCN Circular schema](https://gcn.nasa.gov/schema/v7.3.0/gcn/circulars.schema.json) define the following metadata.
+
+| Field                  | Interpretation                                                                                                                                                                         |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `circularId`           | Stable publication number, stored as `gcn:<number>`.                                                                                                                                   |
+| `createdOn`            | Publication time in Unix milliseconds. The app displays UTC. Observation times can be different. The parser accepts up to 30 days of lookback and five minutes of positive clock skew. |
+| `subject`              | Original title with whitespace normalized.                                                                                                                                             |
+| `eventId`, `eventType` | Optional name and labels inferred by GCN from the title. These can be incomplete. No coordinates, uncertainties or object matches are inferred from the text.                          |
+
+The archive also supplies optional `editedOn` and `version` fields, as seen in [Circular 46528, version 2](https://gcn.nasa.gov/circulars/46528.json). An edit preserves the original publication time. ORBIT marks a correction when it sees an edit timestamp, a version above one or an explicit correction or erratum keyword in the title. An explicit retraction keyword takes precedence. Keyword flags are hints for reviewing the [original and its revision history](https://gcn.nasa.gov/docs/circulars/corrections). A retraction may be a separate report. ORBIT never automatically retracts a different publication based on a shared event name or an entry dropping out of the window.
+
+## Limits and attribution
+
+Automatic checks use an hourly interval. No numerical public archive quota was found in the cited documentation. A long gap, more than ten publications between refreshes or a late correction outside the window can leave gaps in the local record. For continuous subscriptions NASA documents [email and authenticated Kafka delivery](https://gcn.nasa.gov/docs/circulars/subscribing). This adapter uses the public archive only.
+
+Credit the original authors and the [General Coordinates Network](https://gcn.nasa.gov/). The [GCN code of conduct](https://gcn.nasa.gov/docs/code-of-conduct) asks users to link to the original material and cite Circulars in publications using [SAO/NASA ADS](https://ui.adsabs.harvard.edu/) bibliographic records. The project includes limited bibliographic metadata. Commercial redistribution rights for complete reports have not been established.
